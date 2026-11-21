@@ -283,7 +283,6 @@ it while coding:
 10. Documentation and comments
 11. Tests
 12. Performance, in order
-13. Final checklist
 
 `skills/rust-best-practices/references/` holds one digest per source for deeper lookups.
 
