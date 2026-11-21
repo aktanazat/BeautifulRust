@@ -1,9 +1,9 @@
 ---
 name: rust-best-practices
 description: >-
-  Write idiomatic, robust Rust. Use whenever you write, refactor, debug, or explain Rust:
-  crates, modules, traits, error types, async, unsafe/FFI, Cargo.toml, tests, rustdoc,
-  clippy, rustfmt, .rs files.
+  Write or review idiomatic, robust Rust. Use whenever you write, refactor, debug, explain,
+  review, audit or critique Rust: crates, modules, traits, error types, async, unsafe/FFI,
+  Cargo.toml, tests, rustdoc, clippy, rustfmt, .rs files, diffs and PRs.
 ---
 
 # Rust best practices
@@ -11,7 +11,8 @@ description: >-
 Positions where agents commonly go wrong. Library code (anything with external users)
 follows the API rules strictly; application code favors concrete types, `anyhow`-style
 errors, and no speculative generality. If `Cargo.toml` depends on `bevy` or `bevy_ecs`,
-read `references/bevy.md` first.
+read `references/bevy.md` first. A review, audit or critique follows
+`../rust-review/SKILL.md`.
 
 ## Before you hand back code
 
