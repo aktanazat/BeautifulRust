@@ -267,7 +267,7 @@ switches them off for crates that can't use `#[expect]`.
 
 ## What the writing skill covers
 
-`skills/rust-best-practices/SKILL.md` is under 200 lines and lists only the positions an
+`skills/rust-best-practices/SKILL.md` is about 100 lines and lists only the positions an
 agent would otherwise get wrong, organized so it can scan them while coding:
 
 1. Pre-handback checklist: fmt, clippy with `-D warnings`, test, doc; lint policy
@@ -275,7 +275,7 @@ agent would otherwise get wrong, organized so it can scan them while coding:
 3. Types and API design: naming, newtypes, common traits, builders, visibility
 4. Refactoring someone else's code
 5. Errors and panics: library vs application error types
-6. Idioms: iterators, `format!`, deterministic output, imports
+6. Idioms: `format!`, deterministic output, imports, constants
 7. Concurrency and async
 8. Unsafe and FFI
 9. Crates and dependencies
