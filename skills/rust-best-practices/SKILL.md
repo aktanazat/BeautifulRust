@@ -420,9 +420,9 @@ panic, `# Safety` for every `unsafe fn`.
   including `build.rs` and proc macros. Use ranges (`"1"`, `"1.4"`), never `"*"` or a
   needless `"="`. Commit `Cargo.lock` for binaries. Audit with `cargo tree --duplicates`,
   `cargo deny`, `cargo udeps`, and `cargo audit`.
-- **Features are additive and bare-named:** `std`, `serde`, `alloc`, `test-util`. Never
+- **Features are additive and bare-named:** `std`, `serde`, `alloc`. Never
   `no-std`, `use-serde`, or a feature that removes or changes a public item. Don't
-  feature-gate struct fields or trait methods. Put mocks and fakes behind `test-util`.
+  feature-gate struct fields or trait methods. No feature exists only for tests.
 - **Semver:** breaking changes include removing or renaming public items, adding a
   variant to an enum that isn't `#[non_exhaustive]`, adding a field to a publicly
   constructible struct, adding a trait bound, or making a trait non-object-safe.
@@ -444,9 +444,9 @@ panic, `# Safety` for every `unsafe fn`.
   `/// Removes an element.` on `remove_element` is noise.
 - Link items with `` [`Type`] ``. Hide impls users never trigger
   (`From<PrivateError> for PublicError`) with `#[doc(hidden)]`.
-- `//` comments explain why, not what: `// SAFETY:`, `// TODO(issue-123):`, non-obvious
-  magic values, workarounds with a link. No design journals, "why we chose X" essays, or
-  rule-compliance tables in code docs. Document the end state.
+- `//` comments state a fact the code cannot show: `// SAFETY:`, non-obvious
+  magic values, workarounds with a link. No `TODO`s, design journals, "why we chose X"
+  essays, or rule-compliance tables in code docs. Document the end state.
 
 ## 11. Tests
 
@@ -457,8 +457,9 @@ panic, `# Safety` for every `unsafe fn`.
   restated constants or mirrored branches.
 - Write a failing test before fixing a bug. Cover each feature combination and each
   platform-specific path.
-- Anything doing I/O, time, randomness, or network must be mockable:
-  `new_mocked() -> (Self, MockCtrl)` behind `test-util`, not a `Default` that performs I/O.
+- Code that reads the clock, randomness or the network takes it from its caller when the
+  product already needs that seam; never add a `new_mocked()` or `test-util` constructor
+  whose only caller is a test, and never a `Default` that performs I/O.
 - Fuzz parsers of untrusted input with `cargo fuzz`. Benchmark with `criterion` or `divan`
   and `std::hint::black_box`. Run Miri over `unsafe`.
 - Assertions get context so failures read well: `assert_eq!(got, want, "input {input:?}")`.
