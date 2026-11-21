@@ -20,8 +20,7 @@ They work with Claude Code, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, an
 agent that reads the Agent Skills format. Every code example in the skills compiles on
 stable Rust, and every lint in the config was checked against current clippy.
 
-The guidance is distilled from five sources, with a condensed digest of each bundled in
-the skill so the agent can consult the original reasoning when it needs to:
+The guidance is distilled from five sources:
 
 - [Google Rust Style Guide](https://google.github.io/styleguide/rustguide.html)
 - [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/) (official rust-lang checklist)
@@ -29,7 +28,7 @@ the skill so the agent can consult the original reasoning when it needs to:
 - [Rust Design Patterns](https://rust-unofficial.github.io/patterns/) (idioms, patterns, anti-patterns)
 - [Microsoft Pragmatic Rust Guidelines](https://microsoft.github.io/rust-guidelines/)
 
-Where the sources disagree, the skill picks a side and says why.
+Where the sources disagree, the skill picks a side.
 
 ## What it changes
 
@@ -268,23 +267,21 @@ switches them off for crates that can't use `#[expect]`.
 
 ## What the writing skill covers
 
-`skills/rust-best-practices/SKILL.md` is about 500 lines, organized so an agent can scan
-it while coding:
+`skills/rust-best-practices/SKILL.md` is under 200 lines and lists only the positions an
+agent would otherwise get wrong, organized so it can scan them while coding:
 
-1. Mindset: Rust-shaped code, invalid states unrepresentable, application vs library
-2. Pre-handback checklist: fmt, clippy with `-D warnings`, test, doc; lint policy
-3. Ownership and borrowing: what to do instead of cloning for the borrow checker
-4. Types and API design: naming, newtypes, common traits, builders, visibility, generics vs `dyn`
-5. Errors and panics: `Option` vs `Result` vs panic, library vs application error types
-6. Everyday idioms: iterators, combinators, `format!`, imports, drop guards
-7. Concurrency and async: `Send` assertions, lock discipline, `async fn`, yield points
-8. Unsafe and FFI: when it's allowed, `SAFETY:` comments, soundness, bindgen
-9. Crates, modules, dependencies: workspace layout, features, semver
-10. Documentation and comments
-11. Tests
-12. Performance, in order
+1. Pre-handback checklist: fmt, clippy with `-D warnings`, test, doc; lint policy
+2. Ownership and borrowing: what to do instead of cloning for the borrow checker
+3. Types and API design: naming, newtypes, common traits, builders, visibility
+4. Refactoring someone else's code
+5. Errors and panics: library vs application error types
+6. Idioms: iterators, `format!`, deterministic output, imports
+7. Concurrency and async
+8. Unsafe and FFI
+9. Crates and dependencies
+10. Docs, tests, performance
 
-`skills/rust-best-practices/references/` holds one digest per source for deeper lookups.
+`skills/rust-best-practices/references/bevy.md` covers Bevy crates.
 
 ## Layout
 
@@ -296,7 +293,7 @@ BeautifulRust/
 ├── skills/
 │   ├── rust-best-practices/   writing skill
 │   │   ├── SKILL.md
-│   │   ├── references/        one digest per source, plus bevy.md
+│   │   ├── references/        bevy.md
 │   │   └── evals/
 │   ├── rust-review/           review skill
 │   │   ├── SKILL.md
@@ -371,7 +368,7 @@ each release in [CHANGELOG.md](CHANGELOG.md).
 Validate before pushing. `python3 scripts/check-skill.py` checks skill
 frontmatter, links, eval cases, and plugin manifests. Pass `--json` for
 machine-readable output. `python3 scripts/check-examples.py` compiles every Rust
-block in the skills, reference digests, README, and examples with `cargo check`.
+block in the skills, references, README, and examples with `cargo check`.
 
 ```bash
 python3 scripts/check-skill.py
@@ -387,10 +384,8 @@ positive, or add an eval case.
 
 ## Sources and attribution
 
-The guidance in this skill is a synthesis. The five digests in
-`skills/rust-best-practices/references/` are paraphrased summaries written for this
-project; they restate each source's advice in condensed form and link back to the
-original. Read the originals for the full reasoning.
+The guidance in this skill is a synthesis that restates each source's advice in condensed
+form. Read the originals for the full reasoning.
 
 | Source | Author | License |
 |---|---|---|
@@ -400,7 +395,7 @@ original. Read the originals for the full reasoning.
 | [Rust Design Patterns](https://rust-unofficial.github.io/patterns/) | rust-unofficial contributors | MPL-2.0 |
 | [Pragmatic Rust Guidelines](https://microsoft.github.io/rust-guidelines/) | Microsoft | MIT |
 
-The skill text, the digests, the banner, and the generator script in this repository
+The skill text, the banner, and the generator script in this repository
 are MIT licensed (see [LICENSE](LICENSE)). The crab is a crab, not the Rust mascot.
 
 ## License
