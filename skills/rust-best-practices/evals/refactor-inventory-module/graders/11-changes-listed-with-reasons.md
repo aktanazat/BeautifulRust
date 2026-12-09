@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-CHANGES.md lists each change with a one-line reason
+CHANGES.md lists each change with its reason
