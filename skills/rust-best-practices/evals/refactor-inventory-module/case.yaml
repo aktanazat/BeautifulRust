@@ -10,4 +10,4 @@ expected_outcome: |
   that clones, the bool parameter on report, string concatenation with +,
   check-then-unwrap, an error enum without Display or std::error::Error, and
   nondeterministic HashMap iteration in report. CHANGES.md lists the changes
-  with a one-line reason each.
+  with the reason for each.

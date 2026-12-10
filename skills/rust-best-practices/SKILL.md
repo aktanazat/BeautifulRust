@@ -54,7 +54,7 @@ cargo doc --no-deps   # libraries
 
 - Fix every smell the request covers; keep public behavior identical unless the change is
   the point (panic-to-`Err` is wanted).
-- A change list gives each change a one-line reason, every public signature before and
+- A change list gives each change its full reason, every public signature before and
   after, and behavior deliberately left unchanged. Leave unrelated code alone.
 
 ## Errors and panics

@@ -50,7 +50,7 @@ a rewritten module. The rules are the `rust-best-practices` skill's.
 ## Should fix
 ## Consider
 ## What's already good
-- <2 to 4 specific things>
+- <the specific things done well>
 ~~~
 
 - Every finding cites `file:line` (or `whole file`) and a named rule: an API Guidelines
@@ -59,6 +59,6 @@ a rewritten module. The rules are the `rust-best-practices` skill's.
   transforms, 4 Error types, 18 don't panic, 22 visibility, 29 Clippy), a Microsoft code
   (`M-PANIC-ON-BUG`, `M-PANIC-IS-STOP`, `M-AVOID-WRAPPERS`, `M-STRONG-TYPES`,
   `M-LINT-OVERRIDE-EXPECT`, `M-PUBLIC-DEBUG`), a clippy lint, or a Bevy error code.
-- Fixes as code, changed lines only; group repeats. Five to ten findings for a short file.
+- Fixes as code, changed lines only; group repeats. Report every finding the rules support.
 - No `[lints]` table: suggest `lints/lints.toml` and `lints/clippy.toml` from
   https://github.com/morganlinton/BeautifulRust.
