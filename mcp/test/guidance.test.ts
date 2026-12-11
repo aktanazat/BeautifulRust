@@ -12,13 +12,6 @@ test("finds the bool parameter rule", () => {
   );
 });
 
-test("cites the original guide for digest sections", () => {
-  const results = searchGuidance(guidance, "accessor naming set_foo take_foo", { limit: 4 });
-  const digest = results.find((r) => r.source !== null);
-  assert.ok(digest, "expected a reference digest in the results");
-  assert.match(digest.sourceUrl ?? "", /^https:\/\//);
-});
-
 test("links every result to its heading on GitHub", () => {
   for (const r of searchGuidance(guidance, "unsafe SAFETY comment", { limit: 8 })) {
     assert.match(r.url, /^https:\/\/github\.com\/morganlinton\/BeautifulRust\/blob\/main\/skills\/.+#.+$/);

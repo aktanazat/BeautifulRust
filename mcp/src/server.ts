@@ -63,8 +63,7 @@ export function createServer(deps: Deps): McpServer {
       title: "Search Beautiful Rust guidance",
       description:
         "Search Beautiful Rust's Rust guidance (writing, review, and porting skills, and " +
-        "digests of five published Rust style guides). Returns the most relevant sections " +
-        "verbatim, each with a link and, for digests, the original guide it summarizes. " +
+        "their references). Returns the most relevant sections verbatim, each with a link. " +
         "Use it to quote or cite a Rust rule, for example on error types, panics, bool " +
         "parameters, or unsafe code.",
       inputSchema: {
