@@ -8,6 +8,77 @@ All notable changes to this project are listed here. Versions follow
 
 ### Added
 
+- **Toolchain-aware crate versions.** `get_crate_versions` accepts an optional
+  `rust_version`, such as `1.75`, and returns `latestCompatible`: the newest
+  release that builds on that toolchain. A release with no `rust-version` counts
+  as compatible, matching cargo's MSRV-aware resolver. Yanked releases and
+  pre-releases are skipped. When none qualify, `latestCompatible` is null.
+- **Crate dependencies on the MCP server.** `get_crate_dependencies` lists the direct
+  dependencies of one crate version, defaulting to the newest that isn't yanked. Each
+  dependency includes its requirement, kind, optional flag, features, target, and the
+  real package name when it is renamed, and optional dependencies name the feature that
+  enables them. It reads the same cached crates.io index file as `get_crate_versions`.
+
+### Changed
+
+- `rust-review`'s "Respect intent" rule now says that when a doc comment or README states
+  the mechanism, the behavior is deliberate, and changes to it belong under Consider, not
+  Must fix. Contributed by @vonavikon in #13.
+- `plugin.json` and `PRIVACY.md` now describe all four MCP tools and the optional Rust
+  version that `get_crate_versions` accepts.
+
+### Fixed
+
+- **`unwrap()` in `main`.** The `rust-best-practices` final checklist allowed `unwrap()` in
+  `main`, but `lints/lints.toml` warns on `clippy::unwrap_used` everywhere except tests,
+  so following the checklist failed the skill's own `cargo clippy -- -D warnings` step.
+  The checklist now says to return `Result` from `main` and use `?`, or `expect`.
+  Reported in #16.
+- `lints/clippy.toml` set `allow-expect-in-tests`, which does nothing while
+  `lints/lints.toml` allows `expect_used` everywhere, so it's gone.
+  `scripts/check-lints.sh` now fails if a `clippy.toml` key configures only lints the
+  table allows, or a key it doesn't know. Reported in #11.
+- `scripts/build-mcp-data.py` failed on Rust 1.100, where clippy lists the `clippy::all`
+  group as `clippy::default`. It now accepts the old name, which `lints/lints.toml` keeps
+  because older toolchains know no other. Reported by @mvanhorn in #14.
+
+## [1.6.0] - 2026-11-08
+
+The Beautiful Rust MCP server, and a Codex and ChatGPT plugin that uses it. Thanks to
+@Castor6 for asking for the Codex plugin.
+
+### Added
+
+- **A Codex and ChatGPT plugin.** A portable `plugin.json` at the repo root, with the
+  `extensions.com.openai` listing details, packages the three skills for Codex and the
+  ChatGPT / Codex Plugins Directory. `.agents/plugins/marketplace.json` lets Codex install
+  it with `codex plugin add beautiful-rust@beautiful-rust`.
+  `scripts/package-openai-plugin.py` builds the directory upload without the eval cases,
+  and `scripts/check-skill.py` now checks the manifest against OpenAI's field limits and
+  keeps its version in step with the Claude Code manifest. `PRIVACY.md` states that the
+  skills collect nothing. Requested by @Castor6 in #7.
+- **An MCP server** at `https://mcp.beautifulrust.dev/mcp`. `mcp/` is a Vercel Function
+  with three read-only tools: `search_guidance` returns the matching sections of the
+  skills and reference digests with links and sources, `explain_lint` explains any rustc
+  or clippy lint and how `lints/lints.toml` sets it, and `get_crate_versions` reads the
+  crates.io index for a crate's newest version, minimum Rust version, and features.
+  `scripts/build-mcp-data.py` builds its data from the skills and the installed
+  toolchain, and CI type-checks, bundles, and tests it. The plan is in
+  `docs/mcp-server-plan.md`.
+- **The plugin's MCP declaration and review cases.** `mcp.json` points the ChatGPT /
+  Codex plugin at `https://mcp.beautifulrust.dev/mcp`, `plugin.json` carries the 5
+  positive and 3 negative test cases OpenAI's review needs, and the packaged ZIP includes
+  `mcp.json`. `scripts/check-skill.py` checks both: one remote HTTPS server with no
+  headers, and exactly 5 and 3 complete test cases. `PRIVACY.md` covers the server.
+
+## [1.5.0] - 2026-10-30
+
+Bevy support, a Claude Code vs Codex benchmark, and every Rust example compiled in CI.
+Thanks to @tmchow and @DylanCosto for their pull requests, and to @millionart for
+proposing Bevy support.
+
+### Added
+
 - **Bevy support.** `skills/rust-best-practices/references/bevy.md` covers Bevy 0.20.
   It says which general rules don't apply to systems: by-value system parameters, the
   Bevy prelude, public fields on plain-data components, and complex query types. It
@@ -31,11 +102,24 @@ All notable changes to this project are listed here. Versions follow
   `cargo check`, and reports errors at the markdown line. `scripts/examples.json` holds
   the surrounding code that fragments need to compile, or the reason a block is
   skipped. CI runs it on every push and pull request. Contributed by @tmchow in #4.
+- **Two more lints in `lints/lints.toml`.** `clippy::missing_assert_message` flags an
+  `assert!` with no message, the checklist rule from the Google Rust Style Guide's "Use
+  context strings to clarify assertions"; it stays quiet inside `#[test]` functions.
+  `clippy::exhaustive_enums` (`[lib]`) flags an exported enum without
+  `#[non_exhaustive]`, the lint the same guide names for that rule; binary crates
+  export nothing, so it never fires there. `lints/check/` proves both fire.
+  Contributed by @tmchow in #8.
 
 ### Changed
 
 - The glob-import rule in both skills allows a framework's documented prelude, such as
   `use bevy::prelude::*`. Clippy's `wildcard_imports` already exempts these.
+- Both skills now cover `impl Into<T>` parameters and collected return values, from the
+  Google Rust Style Guide's "Accepting Into" and "Iterators vs. owned collections in
+  return types". Application code takes `String` or `&str` rather than
+  `impl Into<String>`, and library code returns an iterator instead of collecting into
+  a `Vec`. `rust-review` flags both, with Google's exceptions for owned results.
+  Contributed by @tmchow in #9.
 
 ### Fixed
 
@@ -145,7 +229,9 @@ First release.
 - Packaged as a Claude Code plugin that is its own marketplace.
 - MIT license, source attribution, and a plugin icon.
 
-[Unreleased]: https://github.com/morganlinton/BeautifulRust/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/morganlinton/BeautifulRust/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/morganlinton/BeautifulRust/compare/v1.5.0...v1.6.0
+[1.5.0]: https://github.com/morganlinton/BeautifulRust/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/morganlinton/BeautifulRust/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/morganlinton/BeautifulRust/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/morganlinton/BeautifulRust/compare/v1.1.0...v1.2.0
